@@ -6,7 +6,7 @@ import { useInstalacionesStore } from '@/stores/instalaciones'
 import { useNotificationStore } from '@/stores/notification'
 import { useFormErrors } from '@/composables/useFormErrors'
 import { useActionLoader } from '@/composables/useActionLoader'
-import { toInputDate } from '@/utils/format'
+import { toInputDate, todayInputDate } from '@/utils/format'
 import BaseModal from '@/components/common/BaseModal.vue'
 import FormField from '@/components/common/FormField.vue'
 
@@ -35,7 +35,7 @@ const isEditing = computed(() => props.huevo !== null)
 const defaultForm = () => ({
   id: null,
   id_division: '',
-  fecha: new Date().toISOString().split('T')[0],
+  fecha: todayInputDate(),
   cantidad_recolectada: 0,
   cantidad_rotos: 0,
   observaciones: '',

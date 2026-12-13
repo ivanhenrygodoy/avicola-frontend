@@ -17,6 +17,17 @@ export const formatMoney = (value) => `$${Number(value || 0).toFixed(2)}`
 export const formatMoneyOrDash = (value) => (value ? formatMoney(value) : SIN_DATO)
 
 /**
+ * Fecha local actual en formato "aaaa-mm-dd" para inicializar <input type="date">.
+ * Evita usar toISOString(), que convierte a UTC y adelanta el día tras las 18:00 en UTC-6.
+ */
+export const todayInputDate = (date = new Date()) => {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+/**
  * Convierte una fecha a "aaaa-mm-dd" para un <input type="date">. Acepta el formato
  * dd-mm-aaaa que serializa el backend, ISO (con o sin hora) y devuelve `fallback`
  * (vacío por defecto) cuando no hay dato.

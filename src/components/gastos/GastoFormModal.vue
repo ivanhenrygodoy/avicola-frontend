@@ -5,7 +5,7 @@ import { useInstalacionesStore } from '@/stores/instalaciones'
 import { useNotificationStore } from '@/stores/notification'
 import { useFormErrors } from '@/composables/useFormErrors'
 import { useActionLoader } from '@/composables/useActionLoader'
-import { toInputDate } from '@/utils/format'
+import { toInputDate, todayInputDate } from '@/utils/format'
 import BaseModal from '@/components/common/BaseModal.vue'
 import FormField from '@/components/common/FormField.vue'
 
@@ -36,7 +36,7 @@ const defaultForm = () => ({
   id: null,
   id_categoria_gasto: '',
   id_division: '',
-  fecha: toInputDate(null, new Date().toISOString().split('T')[0]),
+  fecha: toInputDate(null, todayInputDate()),
   monto: '',
   concepto: '',
   proveedor: '',
@@ -58,7 +58,7 @@ watch(
           id: g.id,
           id_categoria_gasto: g.id_categoria_gasto,
           id_division: g.id_division || '',
-          fecha: toInputDate(g.fecha, new Date().toISOString().split('T')[0]),
+          fecha: toInputDate(g.fecha, todayInputDate()),
           monto: g.monto,
           concepto: g.concepto,
           proveedor: g.proveedor || '',

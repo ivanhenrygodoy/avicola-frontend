@@ -5,7 +5,7 @@ import { useInstalacionesStore } from '@/stores/instalaciones'
 import { useNotificationStore } from '@/stores/notification'
 import { useFormErrors } from '@/composables/useFormErrors'
 import { useActionLoader } from '@/composables/useActionLoader'
-import { toInputDate } from '@/utils/format'
+import { toInputDate, todayInputDate } from '@/utils/format'
 import BaseModal from '@/components/common/BaseModal.vue'
 import FormField from '@/components/common/FormField.vue'
 
@@ -35,7 +35,7 @@ const defaultForm = () => ({
   id: null,
   id_division: '',
   id_tipo_alimento: '',
-  fecha: new Date().toISOString().split('T')[0],
+  fecha: todayInputDate(),
   hora: new Date().toTimeString().substring(0, 5),
   cantidad: 1.0,
   unidad_medida: 'kg',

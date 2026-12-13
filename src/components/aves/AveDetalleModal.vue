@@ -11,7 +11,7 @@ import {
 import { useAvesStore } from '@/stores/aves'
 import { useNotificationStore } from '@/stores/notification'
 import { useFormErrors } from '@/composables/useFormErrors'
-import { formatDate, toInputDate } from '@/utils/format'
+import { formatDate, toInputDate, todayInputDate } from '@/utils/format'
 import BaseModal from '@/components/common/BaseModal.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import RowActionButton from '@/components/common/RowActionButton.vue'
@@ -39,7 +39,7 @@ const detalleTab = ref('ficha')
 
 // Formulario de pesaje
 const defaultPesoForm = () => ({
-  fecha: toInputDate(null, new Date().toISOString().split('T')[0]),
+  fecha: toInputDate(null, todayInputDate()),
   peso_kg: '',
   observaciones: '',
 })
@@ -58,7 +58,7 @@ const tipoObsOptions = [
 ]
 
 const defaultObsForm = () => ({
-  fecha: toInputDate(null, new Date().toISOString().split('T')[0]),
+  fecha: toInputDate(null, todayInputDate()),
   tipo: 'Salud',
   titulo: '',
   descripcion: '',

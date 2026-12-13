@@ -6,7 +6,7 @@ import { useInstalacionesStore } from '@/stores/instalaciones'
 import { useNotificationStore } from '@/stores/notification'
 import { useFormErrors } from '@/composables/useFormErrors'
 import { useActionLoader } from '@/composables/useActionLoader'
-import { toInputDate } from '@/utils/format'
+import { toInputDate, todayInputDate } from '@/utils/format'
 import BaseModal from '@/components/common/BaseModal.vue'
 import FormField from '@/components/common/FormField.vue'
 
@@ -40,7 +40,7 @@ const defaultForm = () => ({
   id_proposito: avesStore.catalogos.propositos[0]?.id || '',
   raza: 'Criolla',
   id_division: '',
-  fecha_ingreso: toInputDate(null, new Date().toISOString().split('T')[0]),
+  fecha_ingreso: toInputDate(null, todayInputDate()),
   fecha_nacimiento: '',
   peso_actual_kg: '',
   observaciones: '',

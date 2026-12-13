@@ -62,7 +62,7 @@ src/
 ├── stores/            # Pinia: estado, filtros y mutaciones por módulo
 ├── services/          # Clientes HTTP (Axios), uno por módulo
 ├── router/            # Rutas y guardas de navegación
-├── utils/format.js    # formatMoney, formatMoneyOrDash, formatDate, toInputDate
+├── utils/format.js    # formatMoney, formatMoneyOrDash, formatDate, toInputDate, todayInputDate
 ├── utils/benchmark.js # Etiquetas y variantes de badge del Benchmark (resultado, acción, fase)
 └── style.css          # Tokens, botones corporativos y clases de animación
 ```

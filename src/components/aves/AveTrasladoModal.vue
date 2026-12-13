@@ -6,7 +6,7 @@ import { useInstalacionesStore } from '@/stores/instalaciones'
 import { useNotificationStore } from '@/stores/notification'
 import { useFormErrors } from '@/composables/useFormErrors'
 import { useActionLoader } from '@/composables/useActionLoader'
-import { toInputDate } from '@/utils/format'
+import { toInputDate, todayInputDate } from '@/utils/format'
 import BaseModal from '@/components/common/BaseModal.vue'
 import FormField from '@/components/common/FormField.vue'
 
@@ -32,7 +32,7 @@ const form = ref({
   id_division_destino: '',
   motivo: 'Rotación de pastoreo y balance de corral',
   observaciones: '',
-  fecha: toInputDate(null, new Date().toISOString().split('T')[0]),
+  fecha: toInputDate(null, todayInputDate()),
 })
 
 const errors = useFormErrors(['id_division_destino'])
@@ -88,7 +88,7 @@ watch(
       id_division_destino: '',
       motivo: 'Rotación de pastoreo y balance de corral',
       observaciones: '',
-      fecha: toInputDate(null, new Date().toISOString().split('T')[0]),
+      fecha: toInputDate(null, todayInputDate()),
     }
   }
 )
